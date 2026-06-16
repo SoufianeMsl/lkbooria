@@ -17,10 +17,6 @@ import {
   Circle,
   MoveVertical,
   Repeat,
-  FlaskConical,
-  LineChart,
-  Target,
-  Trophy,
   Menu,
   Sun,
   Moon,
@@ -32,6 +28,9 @@ import {
   Layers,
   RefreshCw,
   Gauge,
+  Crown,
+  CheckCircle2,
+  Flame,
 } from "lucide-react";
 import {
   Dialog,
@@ -42,13 +41,19 @@ import {
 import { programData, exerciseData, type Program } from "@/data/programs";
 import heroImg from "@/assets/hero-athlete.jpg";
 import scienceImg from "@/assets/science-bench.jpg";
-import cardBackImg from "@/assets/card-back.jpg";
 import transform1 from "@/assets/transform-1.png";
 import transform2 from "@/assets/transform-2.png";
 import transform3 from "@/assets/transform-3.png";
 import avatar1 from "@/assets/avatar-1.png";
 import avatar2 from "@/assets/avatar-2.png";
 import avatar3 from "@/assets/avatar-3.png";
+import programRed from "@/assets/program-red.png";
+import programBlue from "@/assets/program-blue.png";
+import programPurple from "@/assets/program-purple.png";
+import before1 from "@/assets/before-1.png";
+import before2 from "@/assets/before-2.png";
+import scienceDna from "@/assets/science-dna.png";
+import ctaBack from "@/assets/cta-back.png";
 import { useTheme } from "@/lib/theme";
 
 export const Route = createFileRoute("/")({
@@ -178,7 +183,7 @@ function Nav() {
         >
           {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
         </button>
-        {["Programs", "Science", "About", "Blog"].map((l) => (
+        {["Programs", "Science", "About", "Blog", "Coaching"].map((l) => (
           <a
             key={l}
             href={`#${l.toLowerCase()}`}
@@ -191,7 +196,7 @@ function Nav() {
           href="#programs"
           className="btn-premium group text-eyebrow inline-flex items-center gap-2 rounded-md px-5 py-3 text-xs text-white"
         >
-          Explore Programs <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+          Start Your Journey <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
         </a>
       </nav>
       <button className="md:hidden" aria-label="Menu">
@@ -207,18 +212,21 @@ function Hero() {
     <section className="relative grid items-center gap-8 pt-8 pb-12 lg:grid-cols-[1.05fr_0.95fr] lg:pt-14 lg:pb-20">
       <div className="fade-up relative z-10">
         <div className="text-eyebrow mb-6 inline-flex items-center gap-2 rounded-full border border-[color:var(--red)]/40 bg-[color:var(--red)]/10 px-4 py-1.5 text-[11px] text-[color:var(--red2)] shadow-sm shadow-[color:var(--red)]/15">
-          <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--red)] shadow-sm shadow-[color:var(--red)]" />
-          Science-Based Programming
+          <Flame className="h-3.5 w-3.5" />
+          Science. Discipline. Transformation.
         </div>
-        <h1 className="text-display text-[clamp(3.5rem,11vw,8rem)] font-bold leading-[0.85] text-foreground drop-shadow-lg">
-          LKB<span className="text-[color:var(--red)]">OO</span>RIA
+        <h1 className="text-display text-[clamp(3rem,9vw,6.5rem)] font-bold leading-[0.82] text-foreground drop-shadow-lg">
+          Build Your
+          <br />
+          <span className="text-[color:var(--red)] drop-shadow-[0_0_25px_color-mix(in_oklab,var(--red)_35%,transparent)]">
+            Ultimate
+            <br />
+            Physique
+          </span>
         </h1>
-        <div className="text-display mt-3 text-[clamp(1.5rem,3.5vw,2.4rem)] font-bold tracking-[0.08em] text-[color:var(--red)] drop-shadow-[0_0_15px_color-mix(in_oklab,var(--red)_30%,transparent)]">
-          Elite Workout Programs
-        </div>
         <p className="mt-6 max-w-md text-[15px] leading-relaxed text-muted-foreground">
-          Maximize muscle growth with evidence-based training systems designed around
-          optimal frequency, recovery, and hypertrophy principles.
+          Evidence-based hypertrophy training programs designed to maximize muscle growth,
+          strength, recovery, and aesthetics — naturally.
         </p>
         <div className="mt-10 flex flex-wrap gap-4">
           <a
@@ -236,30 +244,30 @@ function Hero() {
         </div>
 
         {/* Trust indicators */}
-        <div className="mt-10 flex flex-wrap items-center gap-4">
-          <div className="flex -space-x-3">
-            {[avatar1, avatar2, avatar3].map((a, i) => (
-              <img
-                key={i}
-                src={a}
-                alt=""
-                width={40}
-                height={40}
-                className="h-10 w-10 rounded-full border-2 border-background object-cover shadow-md shadow-black/40"
-              />
-            ))}
-            <span className="grid h-10 w-10 place-items-center rounded-full border-2 border-background bg-[color:var(--red)]/15 text-[10px] font-bold text-[color:var(--red2)]">
-              10k+
-            </span>
+        <div className="mt-12">
+          <div className="text-eyebrow mb-3 text-[10px] text-muted-foreground tracking-[0.25em]">
+            Trusted by 10,000+ athletes worldwide
           </div>
-          <div>
+          <div className="flex items-center gap-4">
+            <div className="flex -space-x-3">
+              {[avatar1, avatar2, avatar3, avatar1, avatar2].map((a, i) => (
+                <img
+                  key={i}
+                  src={a}
+                  alt=""
+                  width={36}
+                  height={36}
+                  className="h-9 w-9 rounded-full border-2 border-background object-cover shadow-md shadow-black/40"
+                />
+              ))}
+              <span className="grid h-9 w-9 place-items-center rounded-full border-2 border-background bg-[color:var(--red)]/15 text-[9px] font-bold text-[color:var(--red2)]">
+                10k+
+              </span>
+            </div>
             <div className="flex items-center gap-1 text-[color:var(--gold)]">
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star key={i} className="h-3.5 w-3.5 fill-current" />
               ))}
-            </div>
-            <div className="text-[12px] text-muted-foreground">
-              <span className="font-semibold text-foreground">10,000+</span> athletes worldwide
             </div>
           </div>
         </div>
@@ -290,10 +298,10 @@ function Hero() {
 /* ─────────────── STATS BAR ─────────────── */
 function StatsBar() {
   const stats = [
-    { icon: LayoutGrid, value: "11+", label: "Programs" },
-    { icon: Activity, value: "2×", label: "Weekly Frequency" },
-    { icon: Dumbbell, value: "20+", label: "Sets / Muscle" },
-    { icon: Leaf, value: "100%", label: "Natural" },
+    { icon: LayoutGrid, value: "11+", label: "Science-Backed Programs" },
+    { icon: Activity, value: "2×", label: "Optimal Weekly Frequency" },
+    { icon: Dumbbell, value: "20+", label: "Sets Per Muscle Weekly" },
+    { icon: Leaf, value: "100%", label: "Natural & Sustainable" },
   ];
   return (
     <section className="reveal rounded-2xl border border-border/60 bg-surface-1/80 px-8 py-10 backdrop-blur-sm shadow-lg shadow-black/20">
@@ -328,54 +336,50 @@ function ProgramSection({
   programs: Program[];
   onOpen: (p: Program) => void;
 }) {
+  const cols = programs.length >= 3 ? "lg:grid-cols-3" : "lg:grid-cols-2 lg:mx-auto lg:max-w-4xl";
   return (
     <section id="programs" className="py-20">
       <div className="section-divider mb-10" />
 
-      <div className="mb-10 flex items-center justify-center gap-4">
-        <div className="h-px w-16 bg-gradient-to-r from-transparent via-[color:var(--red)] to-transparent" />
-        <h2 className="text-eyebrow text-sm text-muted-foreground tracking-[0.3em]">
-          Choose Your Program
-        </h2>
-        <div className="h-px w-16 bg-gradient-to-r from-transparent via-[color:var(--red)] to-transparent" />
-      </div>
+      <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="reveal">
+          <div className="text-eyebrow mb-3 flex items-center gap-2 text-[10px] text-[color:var(--red)]">
+            <span className="inline-block h-px w-8 bg-[color:var(--red)]/60" />
+            Choose Your Path
+            <span className="inline-block h-px w-8 bg-[color:var(--red)]/60" />
+          </div>
+          <h2 className="text-display text-4xl tracking-wide text-foreground sm:text-5xl">
+            Elite Programs
+          </h2>
+          <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
+            Structured training programs based on scientific principles of hypertrophy,
+            frequency, recovery, and progressive overload.
+          </p>
+        </div>
 
-      {/* Tabs */}
-      <div className="mb-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {DAYS_TABS.map((d, i) => {
-          const active = i === tab;
-          return (
-            <button
-              key={d}
-              onClick={() => setTab(i)}
-              className={`group rounded-xl border px-4 py-6 transition-all duration-500 ${
-                active
-                  ? "border-[color:var(--red)] bg-[color:var(--red)]/15 shadow-lg shadow-[color:var(--red)]/15"
-                  : "border-border bg-surface-1 hover:border-[color:var(--red)]/40 hover:bg-[color:var(--red)]/5 hover:shadow-sm hover:shadow-[color:var(--red)]/8"
-              }`}
-            >
-              <div
-                className={`text-display text-4xl transition-all duration-500 ${
+        {/* Segmented day selector */}
+        <div className="reveal flex w-full shrink-0 gap-1 rounded-xl border border-border/60 bg-surface-1/80 p-1.5 backdrop-blur-sm sm:w-auto">
+          {DAYS_TABS.map((d, i) => {
+            const active = i === tab;
+            return (
+              <button
+                key={d}
+                onClick={() => setTab(i)}
+                className={`text-eyebrow flex-1 rounded-lg px-4 py-2.5 text-[11px] transition-all duration-300 sm:flex-none ${
                   active
-                    ? "text-white drop-shadow-[0_0_10px_color-mix(in_oklab,var(--red)_40%,transparent)]"
-                    : "text-foreground/80 group-hover:text-foreground"
+                    ? "btn-premium text-white"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                {d}
-              </div>
-              <div className="text-eyebrow mt-1.5 text-[10px] text-muted-foreground tracking-[0.2em]">
-                Days / Week
-              </div>
-              {active && (
-                <div className="mx-auto mt-3 h-0.5 w-8 rounded-full bg-[color:var(--red)] shadow-sm shadow-[color:var(--red)]" />
-              )}
-            </button>
-          );
-        })}
+                {d} Days
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Cards */}
-      <div className="grid gap-8 lg:grid-cols-2">
+      <div className={`grid gap-6 ${cols}`}>
         {programs.map((p, i) => (
           <ProgramCard key={p.title} program={p} index={i} onOpen={onOpen} />
         ))}
@@ -383,6 +387,30 @@ function ProgramSection({
     </section>
   );
 }
+
+const CARD_THEMES = [
+  {
+    img: programRed,
+    icon: Flame,
+    badge: "Beginner Friendly",
+    weeks: "12 Weeks Program",
+    tint: "var(--red)",
+  },
+  {
+    img: programBlue,
+    icon: Dumbbell,
+    badge: "Most Popular",
+    weeks: "16 Weeks Program",
+    tint: "oklch(0.62 0.17 245)",
+  },
+  {
+    img: programPurple,
+    icon: Crown,
+    badge: "Advanced",
+    weeks: "18 Weeks Program",
+    tint: "oklch(0.58 0.2 305)",
+  },
+];
 
 function ProgramCard({
   program,
@@ -393,166 +421,177 @@ function ProgramCard({
   index: number;
   onOpen: (p: Program) => void;
 }) {
+  const theme = CARD_THEMES[index % CARD_THEMES.length];
+  const Icon = theme.icon;
   return (
     <article
-      className="group relative overflow-hidden rounded-2xl border border-border/40 glass glass-hover hover-lift"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-border/40 bg-surface-1/80 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1.5"
       style={{ animation: `cardEnter 0.5s cubic-bezier(.16,.7,.2,1) both`, animationDelay: `${index * 0.1}s` }}
     >
-      {/* Animated border glow on hover */}
-      <div className="pointer-events-none absolute -inset-px z-20 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{ boxShadow: "0 0 0 1px color-mix(in oklab, var(--red) 40%, transparent), 0 0 30px color-mix(in oklab, var(--red) 15%, transparent)" }} />
-
-      {/* Background silhouette */}
+      {/* Border glow on hover */}
       <div
-        className="pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-cover bg-center opacity-15 transition-all duration-700 group-hover:opacity-40"
-        style={{ backgroundImage: `url(${cardBackImg})` }}
+        className="pointer-events-none absolute -inset-px z-20 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        style={{ boxShadow: `0 0 0 1px color-mix(in oklab, ${theme.tint} 50%, transparent), 0 18px 50px -12px color-mix(in oklab, ${theme.tint} 35%, transparent)` }}
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[color:var(--s1)] via-[color:var(--s1)]/90 to-[color:var(--s1)]/20" />
 
-      <div className="relative p-8 sm:p-10">
-        <div className="flex items-center justify-between gap-3">
-          <div className="text-eyebrow mb-2 flex items-center gap-2 text-[10px] text-[color:var(--red)]">
-            <span className="inline-block h-px w-8 bg-[color:var(--red)]/60" />
-            Program {String(index + 1).padStart(2, "0")}
-          </div>
-          <span className="text-eyebrow rounded-full border border-[color:var(--red)]/30 bg-[color:var(--red)]/10 px-3 py-1 text-[9px] text-[color:var(--red2)]">
-            {getDifficulty(program.title)}
-          </span>
+      {/* Image header */}
+      <div className="relative h-56 overflow-hidden">
+        <img
+          src={theme.img}
+          alt={`${program.title} program`}
+          loading="lazy"
+          className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{ background: `linear-gradient(to top, var(--s1) 5%, color-mix(in oklab, ${theme.tint} 18%, transparent) 55%, transparent 100%)` }}
+        />
+        {/* Difficulty badge */}
+        <span
+          className="text-eyebrow absolute left-4 top-4 rounded-md border bg-background/70 px-3 py-1 text-[9px] backdrop-blur-sm"
+          style={{ borderColor: `color-mix(in oklab, ${theme.tint} 45%, transparent)`, color: theme.tint }}
+        >
+          {theme.badge}
+        </span>
+        {/* Icon disc */}
+        <span
+          className="absolute -bottom-6 left-6 grid h-12 w-12 place-items-center rounded-full border bg-background/90 shadow-lg backdrop-blur-sm"
+          style={{ borderColor: `color-mix(in oklab, ${theme.tint} 45%, transparent)` }}
+        >
+          <Icon className="h-5 w-5" style={{ color: theme.tint }} />
+        </span>
+      </div>
+
+      <div className="relative flex flex-1 flex-col p-6 pt-9">
+        <h3 className="text-display text-2xl tracking-wide text-foreground transition-colors duration-300 group-hover:text-white">
+          {program.title}
+        </h3>
+        <div className="text-eyebrow mt-1 text-[10px] text-muted-foreground tracking-[0.2em]">
+          {program.days.length} Day Split
         </div>
-        <h3 className="text-display mt-2 text-3xl tracking-wide text-foreground group-hover:text-white transition-colors duration-300">{program.title}</h3>
-        <p className="mt-3 max-w-[28rem] text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">
           {program.desc}
         </p>
 
-        <div className="mt-6 flex flex-wrap gap-2">
+        <div className="mt-5 flex flex-wrap gap-2">
           {program.days.map((d) => (
             <span
               key={d}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[color:var(--red)]/20 bg-[color:var(--red)]/8 px-3 py-1 text-[11px] text-foreground/80 transition-colors duration-300 group-hover:border-[color:var(--red)]/40 group-hover:bg-[color:var(--red)]/12"
+              className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] text-foreground/80"
+              style={{ borderColor: `color-mix(in oklab, ${theme.tint} 25%, transparent)`, background: `color-mix(in oklab, ${theme.tint} 8%, transparent)` }}
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--red)] shadow-sm shadow-[color:var(--red)]/60" />
+              <span className="h-1 w-1 rounded-full" style={{ background: theme.tint }} />
               {d}
             </span>
           ))}
         </div>
 
-        <ul className="mt-6 space-y-3">
-          {program.benefits.map((b) => (
-            <li
-              key={b}
-              className="flex items-start gap-2.5 text-[13px] text-foreground/85"
-            >
-              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[color:var(--red)] shadow-sm shadow-[color:var(--red)]/50" />
-              {b}
-            </li>
-          ))}
-        </ul>
+        <div className="mt-auto flex items-center justify-between border-t border-border/40 pt-5 mt-6">
+          <span className="text-eyebrow text-[10px] text-muted-foreground tracking-[0.18em]">
+            {theme.weeks}
+          </span>
+          <button
+            onClick={() => onOpen(program)}
+            className="text-eyebrow group/btn inline-flex items-center gap-1.5 text-[11px] transition-all duration-300"
+            style={{ color: theme.tint }}
+          >
+            View Program
+            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:translate-x-1" />
+          </button>
+        </div>
       </div>
-
-      <button
-        onClick={() => onOpen(program)}
-        className="text-eyebrow relative z-10 flex w-full items-center justify-between border-t border-border/40 bg-gradient-to-r from-[color:var(--s2)]/30 to-transparent px-8 py-4 sm:px-10 text-xs text-[color:var(--red2)] transition-all duration-500 hover:bg-[color:var(--red)]/12 hover:pl-12"
-      >
-        <span className="flex items-center gap-2">
-          <span className="inline-block h-px w-4 bg-[color:var(--red)]/40 transition-all duration-300 group-hover:w-8" />
-          View Program
-        </span>
-        <ArrowRight className="h-4 w-4 transition-all duration-500 group-hover:translate-x-2" />
-      </button>
     </article>
   );
 }
 
 /* ─────────────── TRANSFORMATIONS ─────────────── */
-function TransformationsSection() {
-  const results = [
-    {
-      img: transform1,
-      name: "Marcus T.",
-      program: "Arnold Split × 2",
-      quote:
-        "Gained 22 lbs of lean muscle in 8 months. The frequency and volume structure changed everything for me.",
-    },
-    {
-      img: transform2,
-      name: "Devon R.",
-      program: "Push / Pull / Legs",
-      quote:
-        "Finally broke through my plateau. The progressive overload framework is the real deal — every week I'm stronger.",
-    },
-    {
-      img: transform3,
-      name: "Eli K.",
-      program: "Upper / Lower",
-      quote:
-        "Best conditioning of my life, completely natural. Recovery was dialed in so I never felt burnt out.",
-    },
-  ];
+function BeforeAfter({ before, after }: { before: string; after: string }) {
+  return (
+    <div className="reveal grid grid-cols-2 gap-2 overflow-hidden rounded-xl border border-border/40 bg-surface-1/80 p-2">
+      <div className="relative overflow-hidden rounded-lg">
+        <img src={before} alt="Before transformation" loading="lazy" className="h-40 w-full object-cover object-top grayscale brightness-90" />
+        <span className="text-eyebrow absolute bottom-2 left-2 rounded bg-background/80 px-2 py-0.5 text-[8px] text-muted-foreground backdrop-blur-sm">
+          Before
+        </span>
+      </div>
+      <div className="relative overflow-hidden rounded-lg">
+        <img src={after} alt="After transformation" loading="lazy" className="h-40 w-full object-cover object-top brightness-105" />
+        <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_30px_color-mix(in_oklab,var(--red)_25%,transparent)]" />
+        <span className="text-eyebrow absolute bottom-2 left-2 rounded border border-[color:var(--red)]/40 bg-background/80 px-2 py-0.5 text-[8px] text-[color:var(--red2)] backdrop-blur-sm">
+          After
+        </span>
+      </div>
+    </div>
+  );
+}
 
+function TransformationsSection() {
   const stats = [
     { icon: Star, value: "4.9/5", label: "Average Rating" },
     { icon: Users, value: "10,000+", label: "Athletes Transformed" },
     { icon: TrendingUp, value: "95%", label: "Success Rate" },
-    { icon: Globe, value: "50+", label: "Countries" },
+    { icon: Globe, value: "50+", label: "Countries Worldwide" },
   ];
 
   return (
     <section id="results" className="py-20">
       <div className="section-divider mb-10" />
 
-      <div className="reveal mb-12 flex items-center justify-center gap-4">
-        <div className="h-px w-16 bg-gradient-to-r from-transparent via-[color:var(--red)] to-transparent" />
-        <h2 className="text-eyebrow text-sm text-muted-foreground tracking-[0.3em]">
-          Real People · Real Results
+      <div className="reveal mb-10">
+        <div className="text-eyebrow mb-3 flex items-center gap-2 text-[10px] text-[color:var(--red)]">
+          <span className="inline-block h-px w-8 bg-[color:var(--red)]/60" />
+          Real People. Real Results.
+        </div>
+        <h2 className="text-display text-4xl tracking-wide text-foreground sm:text-5xl">
+          Transformations
         </h2>
-        <div className="h-px w-16 bg-gradient-to-r from-transparent via-[color:var(--red)] to-transparent" />
       </div>
 
-      <div className="grid gap-6 md:grid-cols-3">
-        {results.map((r, i) => (
-          <article
-            key={r.name}
-            className="reveal group relative overflow-hidden rounded-2xl border border-border/40 glass glass-hover hover-lift"
-            style={{ transitionDelay: `${i * 0.1}s` }}
-          >
-            <div className="relative h-72 overflow-hidden">
-              <img
-                src={r.img}
-                alt={`${r.name} physique transformation`}
-                loading="lazy"
-                className="h-full w-full object-cover object-top brightness-105 transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[color:var(--s1)] via-[color:var(--s1)]/20 to-transparent" />
-              <span className="text-eyebrow absolute left-4 top-4 rounded-full border border-[color:var(--red)]/40 bg-background/70 px-3 py-1 text-[9px] text-[color:var(--red2)] backdrop-blur-sm">
-                {r.program}
-              </span>
+      <div className="grid gap-6 lg:grid-cols-[1fr_0.9fr]">
+        {/* Before / After gallery */}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <BeforeAfter before={before1} after={transform1} />
+          <BeforeAfter before={before2} after={transform3} />
+        </div>
+
+        {/* Testimonial */}
+        <article className="reveal relative grid grid-cols-[1fr_auto] items-center gap-4 overflow-hidden rounded-2xl border border-border/40 glass p-6 sm:p-8">
+          <div>
+            <Quote className="h-8 w-8 text-[color:var(--red)]/40" />
+            <p className="mt-3 text-[15px] leading-relaxed text-foreground/90">
+              LKBOORIA changed my physique and my life. The programs are scientific, effective,
+              and sustainable. Best investment I&apos;ve ever made.
+            </p>
+            <div className="mt-5 flex items-center gap-1 text-[color:var(--gold)]">
+              {Array.from({ length: 5 }).map((_, s) => (
+                <Star key={s} className="h-3.5 w-3.5 fill-current" />
+              ))}
             </div>
-            <div className="relative p-6">
-              <Quote className="absolute -top-5 right-6 h-9 w-9 text-[color:var(--red)]/25" />
-              <p className="text-sm leading-relaxed text-foreground/85">{r.quote}</p>
-              <div className="mt-5 flex items-center justify-between border-t border-border/40 pt-4">
-                <span className="text-display text-lg tracking-wide text-foreground">{r.name}</span>
-                <div className="flex items-center gap-1 text-[color:var(--gold)]">
-                  {Array.from({ length: 5 }).map((_, s) => (
-                    <Star key={s} className="h-3 w-3 fill-current" />
-                  ))}
-                </div>
-              </div>
+            <div className="text-display mt-3 text-xl tracking-wide text-foreground">Julien M.</div>
+            <div className="text-eyebrow text-[10px] text-muted-foreground tracking-[0.2em]">
+              Arnold Split Athlete
             </div>
-          </article>
-        ))}
+          </div>
+          <div className="relative hidden h-44 w-32 overflow-hidden rounded-xl sm:block">
+            <img src={transform2} alt="Julien M. physique" loading="lazy" className="h-full w-full object-cover object-top" />
+            <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_30px_color-mix(in_oklab,var(--red)_28%,transparent)]" />
+          </div>
+        </article>
       </div>
 
       <div className="reveal mt-8 grid grid-cols-2 gap-4 rounded-2xl border border-border/60 bg-surface-1/80 px-6 py-8 backdrop-blur-sm shadow-lg shadow-black/20 md:grid-cols-4">
         {stats.map((s) => (
-          <div key={s.label} className="group text-center">
-            <span className="mx-auto mb-3 grid h-11 w-11 place-items-center rounded-xl border border-[color:var(--red)]/30 bg-[color:var(--red)]/10 shadow-inner shadow-[color:var(--red)]/10 transition-all duration-300 group-hover:border-[color:var(--red)]/60">
+          <div key={s.label} className="group flex items-center gap-4 md:justify-center">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[color:var(--red)]/30 bg-[color:var(--red)]/10 shadow-inner shadow-[color:var(--red)]/10 transition-all duration-300 group-hover:border-[color:var(--red)]/60">
               <s.icon className="h-5 w-5 text-[color:var(--red)]" />
             </span>
-            <div className="text-display text-4xl text-[color:var(--red)] drop-shadow-[0_0_12px_color-mix(in_oklab,var(--red)_25%,transparent)] sm:text-5xl">
-              {s.value}
-            </div>
-            <div className="text-eyebrow mt-1.5 text-[10px] text-muted-foreground tracking-[0.22em]">
-              {s.label}
+            <div>
+              <div className="text-display text-3xl text-[color:var(--red)] drop-shadow-[0_0_12px_color-mix(in_oklab,var(--red)_25%,transparent)] sm:text-4xl">
+                {s.value}
+              </div>
+              <div className="text-eyebrow text-[9px] text-muted-foreground tracking-[0.18em]">
+                {s.label}
+              </div>
             </div>
           </div>
         ))}
@@ -563,74 +602,42 @@ function TransformationsSection() {
 
 /* ─────────────── SCIENCE ─────────────── */
 function ScienceSection() {
-  const pts = [
-    { icon: FlaskConical, label: "Evidence Based" },
-    { icon: LineChart, label: "Data Driven" },
-    { icon: Target, label: "Progress Focused" },
-    { icon: Trophy, label: "Results Guaranteed" },
-  ];
   const principles = [
     {
       icon: Layers,
       title: "Volume",
-      desc: "10–20 hard sets per muscle each week — the proven sweet spot for maximizing hypertrophy.",
+      desc: "Optimal sets and reps for maximum muscle fiber stimulation.",
     },
     {
       icon: RefreshCw,
       title: "Frequency",
-      desc: "Train each muscle 2× per week to keep protein synthesis elevated and growth constant.",
+      desc: "Train each muscle group 2× per week for optimal growth.",
     },
     {
       icon: Activity,
       title: "Recovery",
-      desc: "Structured rest and deloads so you adapt, rebuild, and come back stronger every session.",
+      desc: "Structured recovery protocols for consistent progression.",
     },
     {
       icon: Gauge,
       title: "Progressive Overload",
-      desc: "Add weight, reps, or quality over time — the single non-negotiable driver of long-term gains.",
+      desc: "Systematic progression to continuously challenge your muscles.",
     },
   ];
   return (
-    <div id="science">
-    <div className="reveal mb-8 flex items-center justify-center gap-4">
-      <div className="h-px w-16 bg-gradient-to-r from-transparent via-[color:var(--red)] to-transparent" />
-      <h2 className="text-eyebrow text-sm text-muted-foreground tracking-[0.3em]">
-        The Four Pillars
-      </h2>
-      <div className="h-px w-16 bg-gradient-to-r from-transparent via-[color:var(--red)] to-transparent" />
-    </div>
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {principles.map((p, i) => (
-        <div
-          key={p.title}
-          className="reveal group rounded-2xl border border-border/40 glass glass-hover hover-lift p-6"
-          style={{ transitionDelay: `${i * 0.1}s` }}
-        >
-          <span className="grid h-12 w-12 place-items-center rounded-xl border border-[color:var(--red)]/30 bg-[color:var(--red)]/10 shadow-inner shadow-[color:var(--red)]/10 transition-all duration-300 group-hover:border-[color:var(--red)]/60">
-            <p.icon className="h-6 w-6 text-[color:var(--red)]" />
-          </span>
-          <h3 className="text-display mt-4 text-2xl tracking-wide text-foreground group-hover:text-white transition-colors duration-300">
-            {p.title}
-          </h3>
-          <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{p.desc}</p>
-        </div>
-      ))}
-    </div>
-    <section className="reveal my-20 overflow-hidden rounded-2xl border border-border/40 glass shadow-xl shadow-black/20">
-      <div className="grid gap-0 lg:grid-cols-[0.85fr_1.15fr]">
-        <div className="relative min-h-[320px]">
-          <div className="rim-light pointer-events-none absolute inset-0 z-10 rounded-l-2xl" />
+    <section id="science" className="reveal my-20 overflow-hidden rounded-2xl border border-border/40 glass shadow-xl shadow-black/20">
+      <div className="grid gap-0 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="relative min-h-[300px]">
+          <div className="rim-light pointer-events-none absolute inset-0 z-10" />
           <img
-            src={scienceImg}
-            alt="Heavy bench press in dark gym"
+            src={scienceDna}
+            alt="DNA double helix scientific visualization"
             loading="lazy"
             width={1024}
-            height={768}
-            className="absolute inset-0 h-full w-full object-cover grayscale contrast-125 brightness-110"
+            height={1024}
+            className="absolute inset-0 h-full w-full object-cover brightness-110"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-[color:var(--s1)]/95" />
-          <div className="absolute inset-0 shadow-[inset_0_0_40px_color-mix(in_oklab,var(--red)_20%,transparent)] pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-[color:var(--s1)]/95" />
         </div>
         <div className="p-8 lg:p-14">
           <div className="text-eyebrow flex items-center gap-3 text-[10px] text-[color:var(--red)]">
@@ -641,44 +648,60 @@ function ScienceSection() {
             The Science Behind Our Programs
           </h3>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
-            Every program is built on peer-reviewed research and real-world data from
-            thousands of lifters. We don't guess. We test, analyze, and optimize.
+            Every program is developed using the latest research in exercise science and sports
+            physiology to deliver maximum results naturally.
           </p>
-          <div className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-4">
-            {pts.map((p, i) => (
-              <div key={p.label} className="reveal group flex flex-col items-center gap-3 rounded-xl border border-border/30 bg-[color:var(--s2)]/40 p-5 text-center transition-all duration-500 hover:border-[color:var(--red)]/40 hover:bg-[color:var(--red)]/8 hover:shadow-lg hover:shadow-[color:var(--red)]/10 hover:-translate-y-1" style={{ transitionDelay: `${i * 0.1}s` }}>
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-[color:var(--red)]/30 bg-[color:var(--red)]/10 shadow-inner shadow-[color:var(--red)]/10 transition-all duration-500 group-hover:border-[color:var(--red)]/60 group-hover:shadow-md group-hover:shadow-[color:var(--red)]/20">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2">
+            {principles.map((p, i) => (
+              <div
+                key={p.title}
+                className="reveal group rounded-xl border border-border/30 bg-[color:var(--s2)]/40 p-5 transition-all duration-500 hover:border-[color:var(--red)]/40 hover:bg-[color:var(--red)]/8 hover:-translate-y-1"
+                style={{ transitionDelay: `${i * 0.1}s` }}
+              >
+                <span className="grid h-11 w-11 place-items-center rounded-xl border border-[color:var(--red)]/30 bg-[color:var(--red)]/10 shadow-inner shadow-[color:var(--red)]/10 transition-all duration-500 group-hover:border-[color:var(--red)]/60">
                   <p.icon className="h-5 w-5 text-[color:var(--red)] transition-transform duration-500 group-hover:scale-110" />
                 </span>
-                <span className="text-eyebrow text-[11px] text-foreground/90 group-hover:text-white transition-colors duration-300">
-                  {p.label}
-                </span>
+                <h4 className="text-eyebrow mt-4 text-xs text-[color:var(--red2)] tracking-[0.18em]">
+                  {p.title}
+                </h4>
+                <p className="mt-2 text-[12px] leading-relaxed text-muted-foreground">{p.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </div>
     </section>
-    </div>
   );
 }
 
 /* ─────────────── CTA ─────────────── */
 function CTABanner() {
   return (
-    <section className="reveal relative my-20 overflow-hidden rounded-2xl border border-[color:var(--red)]/30 bg-gradient-to-r from-[color:var(--red)]/20 via-[color:var(--s1)] to-[color:var(--s1)] p-8 sm:p-14 shadow-2xl shadow-[color:var(--red)]/10">
+    <section id="coaching" className="reveal relative my-20 overflow-hidden rounded-2xl border border-[color:var(--red)]/30 bg-gradient-to-r from-[color:var(--red)]/15 via-[color:var(--s1)] to-[color:var(--s1)] shadow-2xl shadow-[color:var(--red)]/10">
       <div className="glow-pulse absolute -left-24 top-1/2 h-80 w-80 -translate-y-1/2 blur-3xl" style={{ background: "radial-gradient(ellipse at center, color-mix(in oklab, var(--red) 25%, transparent) 0%, transparent 65%)" }} />
-      <div className="relative grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-        <div>
-          <h3 className="text-display max-w-md text-3xl leading-tight sm:text-5xl text-foreground drop-shadow-sm">
-            Your Physique Is Built By Choices. <br />
-            <span className="text-[color:var(--red)]">Make The Right One.</span>
+      <div className="relative grid items-stretch gap-0 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="p-8 sm:p-14">
+          <h3 className="text-display text-3xl leading-[0.95] sm:text-5xl text-foreground drop-shadow-sm">
+            Your Physique Is <br />
+            Built By Choices. <br />
+            <span className="text-[color:var(--red)] drop-shadow-[0_0_20px_color-mix(in_oklab,var(--red)_35%,transparent)]">
+              Make The Right One.
+            </span>
           </h3>
-          <p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground">
-            Join thousands of lifters who trust LKBOORIA to deliver real, measurable results
-            with science-based programming.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+            {[
+              "Science-based training",
+              "Step-by-step progression",
+              "Community of dedicated athletes",
+              "Lifetime access to program updates",
+            ].map((f) => (
+              <li key={f} className="flex items-center gap-2.5 text-[13px] text-foreground/90">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[color:var(--red)]" />
+                {f}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-9 flex flex-wrap gap-4">
             <a
               href="#programs"
               className="btn-premium text-eyebrow group inline-flex w-fit items-center gap-2 rounded-md px-7 py-3.5 text-xs text-white"
@@ -693,24 +716,15 @@ function CTABanner() {
             </a>
           </div>
         </div>
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {[
-            "Science-based programming",
-            "Step-by-step progression",
-            "Community support",
-            "Lifetime updates",
-          ].map((f) => (
-            <li
-              key={f}
-              className="flex items-center gap-3 rounded-xl border border-border/40 bg-[color:var(--s2)]/40 px-4 py-3 text-[13px] text-foreground/90"
-            >
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-[color:var(--red)]/30 bg-[color:var(--red)]/10">
-                <Target className="h-3.5 w-3.5 text-[color:var(--red)]" />
-              </span>
-              {f}
-            </li>
-          ))}
-        </ul>
+        <div className="relative min-h-[280px] overflow-hidden">
+          <img
+            src={ctaBack}
+            alt="Muscular athlete back double biceps pose"
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover object-center brightness-105"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[color:var(--s1)] via-transparent to-transparent" />
+        </div>
       </div>
     </section>
   );
